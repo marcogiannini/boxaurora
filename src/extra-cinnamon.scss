@@ -1,0 +1,175 @@
+
+// ==== BoxAurora: changes on top of Mint-Y ====
+$ba_tile: if($variant == 'light', #e4dcfb, #322653);
+$ba_head1: if($variant == 'light', #ddd7f1, #251b3e);
+$ba_head2: if($variant == 'light', #e5e4eb, #28213f);
+$ba_pan1: if($variant == 'light', rgba(243,229,225,.95), rgba(57,39,44,.94));
+$ba_pan2: if($variant == 'light', rgba(226,221,247,.95), rgba(40,28,54,.94));
+$ba_line: if($variant == 'light', rgba(35,38,46,.14), rgba(255,255,255,.11));
+$ba_shadow: if($variant == 'light', rgba(20,26,48,.28), rgba(0,0,0,.5));
+
+%ba_tile {
+  background-color: $ba_tile;
+  border: 1px solid $accent_color;
+  border-radius: 7px;
+  color: $fg_color;
+}
+
+// Panel: "floating" uses an image with empty edges, "docked" a gradient
+.panel-top, .panel-bottom, .panel-left, .panel-right {
+  color: $panel_fg;
+  background-color: transparent;
+  box-shadow: none;
+}
+@if $ba_floating {
+  .panel-bottom { border-image: url("#{$asset_path}/panel/ba-bottom.svg") 20 20 20 20; padding: 0 10px; }
+  .panel-top    { border-image: url("#{$asset_path}/panel/ba-top.svg") 20 20 20 20; padding: 0 10px; }
+  .panel-left   { border-image: url("#{$asset_path}/panel/ba-left.svg") 20 20 20 20; padding: 10px 0; }
+  .panel-right  { border-image: url("#{$asset_path}/panel/ba-right.svg") 20 20 20 20; padding: 10px 0; }
+} @else {
+  .panel-top, .panel-bottom {
+    background-gradient-direction: horizontal;
+    background-gradient-start: $ba_pan1;
+    background-gradient-end: $ba_pan2;
+  }
+  .panel-left, .panel-right {
+    background-gradient-direction: vertical;
+    background-gradient-start: $ba_pan2;
+    background-gradient-end: $ba_pan1;
+  }
+  .panel-top { box-shadow: 0 1px $ba_line; }
+  .panel-bottom { box-shadow: 0 -1px $ba_line; }
+  .panel-left { box-shadow: 1px 0 $ba_line; }
+  .panel-right { box-shadow: -1px 0 $ba_line; }
+}
+#panel { font-weight: normal; }
+
+.applet-box { border-radius: 7px; transition-duration: 120; }
+.applet-label { font-weight: normal; }
+.applet-icon { color: $panel_fg; }
+.applet-box:checked {
+  background-color: $accent_color;
+  color: $selected_fg_color;
+  .applet-icon, .applet-label { color: $selected_fg_color; }
+}
+
+.grouped-window-list-item-box, .window-list-item-box { font-weight: normal; border-radius: 7px; border: none; }
+.grouped-window-list-item-label, .window-list-item-label { font-weight: normal; }
+.grouped-window-list-thumbnail-menu {
+  border-radius: 10px;
+  border: 1px solid $ba_line;
+  .item-box { border-radius: 7px; &:outlined, &:selected { @extend %ba_tile; } }
+}
+.workspace-button { border-radius: 6px; }
+.panel-launcher { border-radius: 7px; }
+
+// Panel tiles are images drawn inside the bar, with no borders
+@mixin ba_tile_image($n) {
+  background-color: transparent;
+  border: none;
+  border-image: url("#{$asset_path}/panel/ba-tile-#{$n}.svg") 14 10 14 10;
+}
+.panel-top, .panel-bottom {
+  .applet-cornerbar { margin: 9px 0; border-radius: 3px; }
+  .applet-separator { padding: 9px 4px; }
+  .applet-box:hover { @include ba_tile_image(hover); }
+  .applet-box:checked, .applet-box:checked:hover { @include ba_tile_image(active); }
+  .launcher:hover { @include ba_tile_image(hover); }
+  .grouped-window-list-item-box, .window-list-item-box {
+    &.top, &.bottom {
+      border: none;
+      // short centred mark under open windows
+      &:active, &:checked, &:running {
+        background-color: transparent;
+        background-image: url("#{$asset_path}/panel/ba-open.svg");
+        background-size: 40px 40px;
+        background-repeat: no-repeat;
+      }
+      &:hover { background-image: none; @include ba_tile_image(hover); }
+      &:focus, &:focus:hover { color: $panel_fg; background-image: none; @include ba_tile_image(window); }
+    }
+  }
+}
+.panel-left, .panel-right {
+  .grouped-window-list-item-box, .window-list-item-box {
+    border: none;
+    &:active, &:checked, &:running { background-color: $panel_active_bg; }
+    &:focus { background-color: $accent_color; }
+  }
+}
+
+// Menus and popups
+.menu {
+  border: 1px solid $ba_line;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px $ba_shadow;
+  &-top, &-bottom, &-left, &-right { border-radius: 11px; }
+}
+.popup-menu-content { padding: 6px 0; }
+.popup-menu-item {
+  border-radius: 7px;
+  margin: 0 6px;
+  padding: .45em 1.1em;
+  &:active { background-color: $ba_tile; }
+}
+.popup-sub-menu { background-color: transparent; }
+.popup-combo-menu { border-radius: 8px; }
+
+// Main menu (Cinnamon 6.6 and later)
+.appmenu {
+  &-main-box { spacing: 0; }
+  &-sidebar {
+    background-color: transparent;
+    background-gradient-direction: vertical;
+    background-gradient-start: $ba_head1;
+    background-gradient-end: $ba_head2;
+    border-color: $separator_color;
+    border-radius: 10px 0 0 10px;
+    @at-root .menu-top #{&}, .menu-bottom #{&}, .menu-left #{&}, .menu-right #{&} { border-radius: 10px 0 0 10px; }
+  }
+  &-sidebar-button { border-radius: 7px; &:hover { background-color: $ba_tile; } }
+  &-application-button, &-application-button-selected,
+  &-category-button, &-category-button-selected, &-category-button-greyed {
+    border-radius: 7px;
+    border: 1px solid transparent;
+  }
+  &-application-button-selected { @extend %ba_tile; }
+  &-category-button:hover { background-color: $bg_color2; border-color: $borders_color; }
+  &-category-button-selected, &-category-button-selected:hover {
+    background-color: $accent_color;
+    border-color: $accent_color;
+    color: $selected_fg_color;
+    StIcon, StLabel { color: $selected_fg_color; }
+  }
+}
+#appmenu-search-entry, #menu-search-entry { border-radius: 8px; }
+
+// Classic and alternative menus (Cinnamenu, older versions)
+.menu {
+  &-favorites-box, &-places-box { background-color: $ba_head1; border-radius: 8px; border-color: $separator_color; }
+  &-application-button, &-application-button-selected,
+  &-category-button, &-category-button-selected { border-radius: 7px; border: 1px solid transparent; }
+  &-application-button-selected { @extend %ba_tile; }
+  &-category-button-selected, &-category-button-selected:hover {
+    background-color: $accent_color;
+    color: $selected_fg_color;
+    StIcon, StLabel { color: $selected_fg_color; }
+  }
+}
+
+// Calendar, notifications, tooltips, Alt+Tab
+.calendar-day-base, .calendar-today { border-radius: 7px; }
+#notification {
+  border: 1px solid $ba_line;
+  border-top: 1px;
+  border-radius: 11px;
+  box-shadow: 0 3px 14px $ba_shadow;
+}
+#Tooltip {
+  border-radius: 7px;
+  border: 1px solid $ba_line;
+  background-color: $bg_color;
+  color: $fg_color;
+}
+.switcher-list { border-radius: 12px; border: 1px solid $ba_line; .item-box { border-radius: 8px; &:selected, &:outlined { @extend %ba_tile; } } }
+.tile-preview, .tile-hud { border-radius: 9px; }

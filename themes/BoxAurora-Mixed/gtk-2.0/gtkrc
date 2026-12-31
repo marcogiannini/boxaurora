@@ -1,0 +1,10 @@
+gtk-color-scheme = "base_color:#f7f6fc\nfg_color:#26232e\ntooltip_fg_color:#FFFFFF\nselected_bg_color:#7349e7\nselected_fg_color:#FFFFFF\ntext_color:#26232e\nbg_color:#f1eff9\ninsensitive_bg_color:#fbfcfc\ninsensitive_fg_color:#a9a9a9\nnotebook_bg:#f7f6fc\ndark_sidebar_bg:#454545\ntooltip_bg_color:#7349e7\nlink_color:#5294E2\nmenu_bg:#f7f6fc\nmenu_separator_color:#dfdfdf"
+
+gtk-icon-sizes = "gtk-button=16,16" # This makes button icons smaller.
+gtk-auto-mnemonics = 1
+gtk-primary-button-warps-slider = 1
+
+include "main.rc"
+include "apps.rc"
+include "panel.rc"
+include "menubar-toolbar.rc"

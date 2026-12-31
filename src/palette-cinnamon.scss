@@ -1,0 +1,16 @@
+// === BoxAurora palette ===
+@if $variant == 'light' {
+  $bg_color: #f7f6fc; $bg_color2: #e7e3f3; $bg_color3: #d6d0e9; $bg_color4: #dfdaef;
+  $panel_bg: #e9e6f4; $panel_fg: #26232e; $panel_active_bg: rgba(115,73,231,.16);
+  $borders_color: #d0cbde; $separator_color: #dbd8e6; $text_color: #26232e; $fg_color: #26232e;
+  $noaccent_selected_fg_color: #26232e; $dim_color: #676278; $link_color: #5a34c4;
+  $insensitive_fg_color: rgba(35,38,46,.5); $entry_border: #c9c2dd; $button_bg: #e7e3f3;
+  $corner_bar_highlighted: #a29abb;
+} @else {
+  $bg_color: #1a1822; $bg_color2: #2a2636; $bg_color3: #3b3550; $bg_color4: #322d42;
+  $panel_bg: #2a1e35; $panel_fg: #f0eef5; $panel_active_bg: rgba(134,96,245,.32);
+  $borders_color: #38323f; $separator_color: #332e3f; $text_color: #eceaf2; $fg_color: #eceaf2;
+  $noaccent_selected_fg_color: #ffffff; $dim_color: #a8a2b8; $link_color: #a48bf5;
+  $insensitive_fg_color: rgba(236,234,242,.45); $entry_border: #3b3450; $button_bg: #2a2636;
+  $corner_bar_highlighted: #6a6080;
+}

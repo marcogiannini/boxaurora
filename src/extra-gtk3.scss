@@ -1,0 +1,50 @@
+
+// ==== BoxAurora: GTK changes, version 3 ====
+$ba_tile: if($variant == 'light', #e4dcfb, #322653);
+
+button, entry, spinbutton:not(.vertical), combobox > .linked > button { border-radius: 6px; }
+.linked:not(.vertical) > button, .linked:not(.vertical) > entry,
+.linked:not(.vertical) > combobox > box > button.combo {
+  border-radius: 0;
+  &:first-child { border-radius: 6px 0 0 6px; }
+  &:last-child { border-radius: 0 6px 6px 0; }
+  &:only-child { border-radius: 6px; }
+}
+.linked.vertical > button, .linked.vertical > entry {
+  border-radius: 0;
+  &:first-child { border-radius: 6px 6px 0 0; }
+  &:last-child { border-radius: 0 0 6px 6px; }
+  &:only-child { border-radius: 6px; }
+}
+menu, .menu, .context-menu, popover.background { border-radius: 8px; }
+menu, .menu, .context-menu {
+  padding: 5px;
+  menuitem { border-radius: 5px; }
+}
+
+// Toolbars blend with the window border
+.background:not(.csd) > box > menubar, .nemo-window menubar,
+.nemo-window toolbar.primary-toolbar, .nemo-window .primary-toolbar {
+  background-color: $header_bg;
+  background-image: none;
+  box-shadow: none;
+}
+.nemo-window menubar { border: none; }
+.nemo-window .primary-toolbar { border-bottom: 1px solid $header_border; }
+.nemo-window .primary-toolbar button { border-radius: 7px; }
+
+placessidebar row.sidebar-row { border-radius: 7px; margin: 1px 6px; }
+
+// Window buttons: plain symbols, no coloured circle
+headerbar button.titlebutton.close, .titlebar button.titlebutton.close {
+  color: $wm_icon_bg;
+  background-image: none;
+  &:backdrop { color: $wm_icon_unfocused_bg; background-image: none; }
+  &:hover, &:hover:backdrop { color: $selected_fg_color; @include draw-circle($destructive_color); }
+  &:active { color: $selected_fg_color; @include draw-circle(darken($destructive_color, 10%)); }
+}
+
+@if $variant == 'dark' {
+  scale slider { background-color: #cfc9dd; background-image: none; border-color: #15111c; }
+  scale slider:disabled { background-color: #6b6479; }
+}

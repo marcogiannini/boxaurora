@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=BoxAurora-Mixed
+Comment=Cinnamon theme based on Mint-Y
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=BoxAurora-Mixed
+MetacityTheme=BoxAurora-Mixed
+IconTheme=BoxAurora-Mixed
+CursorTheme=Bibata-Modern-Classic
+ButtonLayout=:minimize,maximize,close

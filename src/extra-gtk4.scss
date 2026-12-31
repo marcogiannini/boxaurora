@@ -1,0 +1,20 @@
+
+// ==== BoxAurora: GTK changes, version 4 ====
+button, entry, spinbutton { border-radius: 6px; }
+.linked:not(.vertical) > button, .linked:not(.vertical) > entry {
+  border-radius: 0;
+  &:first-child { border-radius: 6px 0 0 6px; }
+  &:last-child { border-radius: 0 6px 6px 0; }
+  &:only-child { border-radius: 6px; }
+}
+windowcontrols button.close {
+  color: $wm_icon_bg;
+  background-image: none;
+  &:backdrop { color: $wm_icon_unfocused_bg; background-image: none; }
+  &:hover { color: $selected_fg_color; @include draw-circle($destructive_color); }
+}
+
+@if $variant == 'dark' {
+  scale slider { background-color: #cfc9dd; background-image: none; border-color: #15111c; }
+  scale slider:disabled { background-color: #6b6479; }
+}

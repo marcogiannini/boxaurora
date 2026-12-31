@@ -1,0 +1,27 @@
+
+/* ==== BoxAurora: palette libadwaita ==== */
+@define-color accent_bg_color #7349e7;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #f1eff9;
+@define-color view_bg_color #f7f6fc;
+@define-color headerbar_bg_color #ddd8ec;
+@define-color headerbar_backdrop_color #e3dfef;
+@define-color sidebar_bg_color #f7f6fc;
+@define-color sidebar_backdrop_color #f7f6fc;
+@define-color secondary_sidebar_bg_color #f3f1fa;
+@define-color card_bg_color #fcfbfe;
+@define-color dialog_bg_color #f7f6fc;
+@define-color popover_bg_color #f7f6fc;
+@media (prefers-color-scheme: dark) {
+  @define-color accent_bg_color #7349e7;
+  @define-color window_bg_color #221d2b;
+  @define-color view_bg_color #1c1823;
+  @define-color headerbar_bg_color #211934;
+  @define-color headerbar_backdrop_color #1f192d;
+  @define-color sidebar_bg_color #1c1823;
+  @define-color sidebar_backdrop_color #1c1823;
+  @define-color secondary_sidebar_bg_color #1f1b27;
+  @define-color card_bg_color rgba(255,255,255,.06);
+  @define-color dialog_bg_color #221d2b;
+  @define-color popover_bg_color #26212f;
+}
