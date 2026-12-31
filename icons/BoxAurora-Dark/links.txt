@@ -63,7 +63,6 @@
 32x32/symbolic/places ../../../BoxAurora-Light/32x32/symbolic/places
 32x32/symbolic/status ../../../BoxAurora-Light/32x32/symbolic/status
 32x32@2x 32x32
-42x42/apps ../../BoxAurora-Light/42x42/apps
 48x48/actions ../../BoxAurora-Light/48x48/actions
 48x48/apps ../../BoxAurora-Light/48x48/apps
 48x48/devices ../../BoxAurora-Light/48x48/devices
@@ -78,7 +77,6 @@
 64x64/mimetypes ../../BoxAurora-Light/64x64/mimetypes
 64x64/places ../../BoxAurora-Light/64x64/places
 64x64@2x 64x64
-84x84/apps ../../BoxAurora-Light/84x84/apps
 8x8/emblems ../../BoxAurora-Light/8x8/emblems
 96x96/apps ../../BoxAurora-Light/96x96/apps
 96x96/devices ../../BoxAurora-Light/96x96/devices

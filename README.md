@@ -4,7 +4,7 @@
 
 A complete purple theme for **Linux Mint 27 / Cinnamon 6.8**: desktop, windows, GTK 2/3/4 and libadwaita applications, and icons.
 
-![BoxAurora Light](screenshots/light.png)
+![BoxAurora Light](screenshots/light.jpg)
 
 BoxAurora draws its inspiration from the **Tokamak** mockups by Niccolò Venerandi, published in [A proposal for a new KDE styling system](https://thelibre.news/a-proposal-for-a-new-kde-styling-system/). It is an independent adaptation for Cinnamon, not affiliated with KDE or with the author of the mockups.
 
@@ -16,26 +16,23 @@ All versions share the same purple accent and purple folders. Each one comes wit
 
 Light windows, panel and menu.
 
-![BoxAurora Light, menu](screenshots/light-menu.png)
 ![BoxAurora Light Docked](screenshots/light-docked.png)
 
 ### BoxAurora-Dark
 
 Dark windows, panel and menu.
 
-![BoxAurora Dark](screenshots/dark.png)
-![BoxAurora Dark, menu](screenshots/dark-menu.png)
+![BoxAurora Dark](screenshots/dark.jpg)
 ![BoxAurora Dark Docked](screenshots/dark-docked.png)
 
 ### BoxAurora-Mixed
 
 Light windows, dark panel and menu.
 
-![BoxAurora Mixed](screenshots/mixed.png)
-![BoxAurora Mixed, menu](screenshots/mixed-menu.png)
+![BoxAurora Mixed](screenshots/mixed.jpg)
 ![BoxAurora Mixed Docked](screenshots/mixed-docked.png)
 
-*Screenshots taken on Cinnamon 6.0. The main menu has a different layout in Cinnamon 6.6 and later.*
+*The Docked screenshots were taken on Cinnamon 6.0, the others on Linux Mint 27 with Cinnamon 6.8.*
 
 ## Installation
 

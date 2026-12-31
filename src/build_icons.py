@@ -27,6 +27,7 @@ for nome, (base, colore) in SET.items():
     for chiave, lista in tenute.items():
         for d in filter(None, (x.strip() for x in idx.get("Icon Theme", chiave, fallback="").split(","))):
             taglia, _, tipo = d.partition("/"); simbolica = "symbolic" in d; ultimo = d.split("/")[-1]
+            if d.split("/")[0].split("@")[0] in ("42x42", "84x84"): continue   # only application icons live here
             if not (tema / d).is_dir() or not idx.has_section(d) or (ultimo in ESCLUSI and tipo != "apps"): continue
             # small dark glyphs are unreadable on the dark menu: use coloured folders instead
             if nome.endswith("Mixed") and tipo == "places" and re.match(r"(16|18|22)x", taglia): continue

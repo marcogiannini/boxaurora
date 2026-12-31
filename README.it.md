@@ -4,7 +4,7 @@
 
 Un tema viola completo per **Linux Mint 27 / Cinnamon 6.8**: desktop, finestre, applicazioni GTK 2/3/4 e libadwaita, icone.
 
-![BoxAurora Light](screenshots/light.png)
+![BoxAurora Light](screenshots/light.jpg)
 
 BoxAurora trae ispirazione dai mockup **Tokamak** di Niccolò Venerandi, pubblicati in [A proposal for a new KDE styling system](https://thelibre.news/a-proposal-for-a-new-kde-styling-system/). È un adattamento indipendente per Cinnamon, non affiliato a KDE né all'autore dei mockup.
 
@@ -16,26 +16,23 @@ Tutte le versioni hanno lo stesso accento e le stesse cartelle viola. Ognuna esi
 
 Finestre, pannello e menu chiari.
 
-![BoxAurora Light, menu](screenshots/light-menu.png)
 ![BoxAurora Light Docked](screenshots/light-docked.png)
 
 ### BoxAurora-Dark
 
 Finestre, pannello e menu scuri.
 
-![BoxAurora Dark](screenshots/dark.png)
-![BoxAurora Dark, menu](screenshots/dark-menu.png)
+![BoxAurora Dark](screenshots/dark.jpg)
 ![BoxAurora Dark Docked](screenshots/dark-docked.png)
 
 ### BoxAurora-Mixed
 
 Finestre chiare, pannello e menu scuri.
 
-![BoxAurora Mixed](screenshots/mixed.png)
-![BoxAurora Mixed, menu](screenshots/mixed-menu.png)
+![BoxAurora Mixed](screenshots/mixed.jpg)
 ![BoxAurora Mixed Docked](screenshots/mixed-docked.png)
 
-*Schermate realizzate su Cinnamon 6.0. Da Cinnamon 6.6 in poi il menu principale ha una disposizione diversa.*
+*Le schermate delle versioni Docked sono state realizzate su Cinnamon 6.0, le altre su Linux Mint 27 con Cinnamon 6.8.*
 
 ## Installazione
 
