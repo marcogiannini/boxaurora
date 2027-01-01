@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" version="1.1">
  <rect style="opacity:0.2" width="40" height="12" x="4" y="33" rx="2" ry="2.4"/>
- <path style="fill:#e4e4e4" d="m 14,4 h 20 c 3.324,0 6,2.676 6,6 v 25 c 0,3.324 -2.676,6 -6,6 H 14 C 10.676,41 8,38.324 8,35 V 10 C 8,6.676 10.676,4 14,4 Z"/>
+ <path style="fill:#aea4cb" d="m 14,4 h 20 c 3.324,0 6,2.676 6,6 v 25 c 0,3.324 -2.676,6 -6,6 H 14 C 10.676,41 8,38.324 8,35 V 10 C 8,6.676 10.676,4 14,4 Z"/>
  <path style="fill:#4caf50" transform="matrix(1.5842361,0,0,0.91465914,-1.3477776,-3.8584483)" d="m 10.950248,26.084524 5.049752,0 5.049752,0 -2.524876,4.373214 L 16,34.830952 13.475124,30.457738 Z"/>
  <rect style="opacity:0.8;fill:#4caf50" width="4" height="4" x="20" y="8"/>
  <rect style="opacity:0.2;fill:#4caf50" width="4" height="4" x="24" y="8"/>

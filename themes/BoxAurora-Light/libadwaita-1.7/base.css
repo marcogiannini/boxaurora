@@ -2627,3 +2627,14 @@ windowcontrols > button.close:hover > image { filter: brightness(105%); backgrou
 
 windowcontrols { border-spacing: 6px; }
 windowcontrols button { min-width: 20px; min-height: 20px; padding: 5px 2px; }
+
+/* ==== BoxAurora: plain close button, like every other window ==== */
+windowcontrols > button.close > image,
+windowcontrols > button.close:backdrop > image { color: currentColor; background-color: transparent; }
+windowcontrols > button.close:hover > image,
+windowcontrols > button.close:backdrop:hover > image { color: white; filter: none; background-color: #e5484d; }
+windowcontrols > button.close:active > image { color: white; filter: none; background-color: #c4353a; }
+
+/* Selected choice in a group of linked buttons */
+.linked > button.toggle:checked { background-color: alpha(@accent_bg_color, .3); }
+.linked > button.toggle:checked:hover { background-color: alpha(@accent_bg_color, .38); }

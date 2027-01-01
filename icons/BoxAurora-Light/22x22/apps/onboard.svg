@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" version="1">
  <rect style="opacity:0.2" width="20" height="20" x="1" y="1.5" rx="6" ry="6"/>
- <path style="fill:#e4e4e4" d="m 1,11 v 4 c 0,3.324 2.676,6 6,6 h 4 V 11 Z"/>
+ <path style="fill:#aea4cb" d="m 1,11 v 4 c 0,3.324 2.676,6 6,6 h 4 V 11 Z"/>
  <path style="fill:#ebc53d" d="M 7,1 C 3.676,1 1,3.676 1,7 v 4 H 11 V 1 Z"/>
- <path style="fill:#e4e4e4" d="M 11,1 V 11 H 21 V 7 C 21,3.676 18.324,1 15,1 Z"/>
+ <path style="fill:#aea4cb" d="M 11,1 V 11 H 21 V 7 C 21,3.676 18.324,1 15,1 Z"/>
  <path style="fill:#008aff" d="m 11,11 v 10 h 4 c 3.324,0 6,-2.676 6,-6 v -4 z"/>
  <path style="opacity:0.2;fill:#ffffff" d="M 7,1 C 3.676,1 1,3.676 1,7 v 0.5 c 0,-3.324 2.676,-6 6,-6 h 8 c 3.324,0 6,2.676 6,6 V 7 C 21,3.676 18.324,1 15,1 Z"/>
  <rect style="opacity:0.2" width="10" height=".5" x="11" y="11"/>

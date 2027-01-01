@@ -80,6 +80,9 @@ for nome, (var, acc) in TEMI.items():
         dark = dark.rstrip().rstrip("}")
         if (d / lib.name / "gtk.css").exists(): agg = {"gtk.css": base}
         else: agg = {"defaults-light.css": chiaro, "defaults-dark.css": dark + "\n@define-color accent_fg_color #ffffff;\n"}
+        for f in (d / lib.name).glob("*.css"):
+            if "button.close" in f.read_text():
+                with open(f, "a") as h: h.write(leggi("extra-libadwaita-buttons.css"))
         for f, t in agg.items():
             q = d / lib.name / f
             q.write_text(re.sub("#35a854", acc, q.read_text(), flags=re.I))
@@ -91,7 +94,7 @@ for nome, (var, acc) in TEMI.items():
     shutil.copytree(SRC / "cinnamon/common-assets", c / "common-assets")
     shutil.copytree(SRC / f"cinnamon/{var}-assets", c / f"{var}-assets")
     for s in c.rglob("*.svg"): s.write_text(re.sub("#35a854", acc, s.read_text(), flags=re.I))
-    for lato, (x0, y0, w, h) in dict(bottom=(6, 3, 388, 394), top=(6, 3, 388, 394), left=(3, 6, 394, 388), right=(3, 6, 394, 388)).items():
+    for lato, (x0, y0, w, h) in dict(bottom=(6, 2, 388, 396), top=(6, 2, 388, 396), left=(2, 6, 396, 388), right=(2, 6, 396, 388)).items():
         vert = lato in ("left", "right")
         c1, c2, op, bordo = ("#39272c", "#281c36", .94, "#ffffff") if scuro else ("#f3e5e1", "#e3dcf9", .95, "#26232e")
         if vert: c1, c2 = c2, c1
@@ -102,14 +105,19 @@ for nome, (var, acc) in TEMI.items():
             f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="9" fill="url(#g)" fill-opacity="{op}" stroke="{bordo}" stroke-opacity=".14"/></svg>')
     hov, hop = ("#8660f5", .32) if scuro else ("#7349e7", .17)
     for n, r in dict(active=f'<rect x="0" y="5" width="60" height="50" rx="7" fill="{acc}"/>',
-                     window=f'<rect x="0" y="5" width="60" height="50" rx="7" fill="{"#4b3a8f" if scuro else "#c6b8f6"}"/>',
                      hover=f'<rect x="0" y="5" width="60" height="50" rx="7" fill="{hov}" fill-opacity="{hop}"/>').items():
         (c / f"{var}-assets/panel/ba-tile-{n}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60">{r}</svg>')
     # Two versions: floating panel and, separately, panel attached to the edge ("-Docked", desktop theme only)
     fisso = OUT / f"{nome}-Docked"; shutil.rmtree(fisso, ignore_errors=True)
-    (c / f"{var}-assets/panel/ba-open.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect x="13" y="34" width="14" height="2.6" rx="1.3" fill="{"#a48bf5" if scuro else acc}"/></svg>')
+    (c / f"{var}-assets/panel/ba-open.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect x="13" y="36.6" width="14" height="2.4" rx="1.2" fill="{"#a48bf5" if scuro else acc}"/></svg>')
     shutil.copytree(c, fisso / "cinnamon")
     for cart, stac in ((c, "true"), (fisso / "cinnamon", "false")):
+        # Active window: tile almost as tall as the panel plus a line below the icon, so large icons never hide it
+        tile, line = ("#b9a8f7", "#7349e7") if scuro else ("#c6b8f6", "#7349e7")
+        y, h, ly, lh = (3.5, 53, 55.2, 2.6) if stac == "true" else (1, 58, 56.5, 3)
+        (cart / f"{var}-assets/panel/ba-tile-window.svg").write_text(
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect x="0" y="{y}" width="60" height="{h}" rx="6" fill="{tile}"/>'
+            f'<rect x="5" y="{ly}" width="50" height="{lh}" rx="1.3" fill="{line}"/></svg>')
         sass(SRC / "cinnamon/sass", "cinnamon-dark.scss" if scuro else "cinnamon.scss", cart / "cinnamon.css", acc, "palette-cinnamon.scss", "// General", "extra-cinnamon.scss", f"$ba_floating: {stac};\n")
         mini = QUI / f"thumbnails/{cart.parent.name}.png"
         if mini.exists(): shutil.copy(mini, cart / "thumbnail.png")

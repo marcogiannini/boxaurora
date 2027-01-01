@@ -5,7 +5,7 @@
  <rect x="5" y="7.5" width="11" height="2" rx="1" ry="1" style="opacity:.2"/>
  <rect x="5" y="10.5" width="11" height="2" rx="1" ry="1" style="opacity:.2"/>
  <rect x="5" y="13.5" width="11" height="2" rx="1" ry="1" style="opacity:.2"/>
- <rect x="5" y="7" width="11" height="2" rx="1" ry="1" style="fill:#e4e4e4"/>
- <rect x="5" y="10" width="11" height="2" rx="1" ry="1" style="fill:#e4e4e4"/>
- <rect x="5" y="13" width="11" height="2" rx="1" ry="1" style="fill:#e4e4e4"/>
+ <rect x="5" y="7" width="11" height="2" rx="1" ry="1" style="fill:#aea4cb"/>
+ <rect x="5" y="10" width="11" height="2" rx="1" ry="1" style="fill:#aea4cb"/>
+ <rect x="5" y="13" width="11" height="2" rx="1" ry="1" style="fill:#aea4cb"/>
 </svg>

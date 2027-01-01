@@ -46,6 +46,8 @@ Non servono i permessi di amministratore né altri pacchetti.
 In alternativa, `./install.sh all` installa tutto e poi scegli da **Impostazioni di sistema > Temi**.
 Le varianti `-Docked` compaiono solo nella voce del desktop: per applicazioni e icone usa la versione con lo stesso nome senza `-Docked`.
 
+- `./install.sh update`: scarica e installa la versione più recente (vedi [CHANGELOG](CHANGELOG.md))
+- `./install.sh sharp-notifications`: estensione facoltativa di Cinnamon che mostra le immagini delle notifiche alla dimensione reale, senza ingrandirle (aggiungi `off` per toglierla)
 - `./install.sh restore`: torna al tema che avevi prima
 - `./install.sh uninstall`: ripristina e cancella BoxAurora
 

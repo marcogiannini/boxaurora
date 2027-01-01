@@ -1,8 +1,6 @@
-128x128/apps ../../BoxAurora-Light/128x128/apps
 128x128/devices ../../BoxAurora-Light/128x128/devices
 128x128/mimetypes ../../BoxAurora-Light/128x128/mimetypes
 128x128/places ../../BoxAurora-Light/128x128/places
-16x16/apps ../../BoxAurora-Light/16x16/apps
 16x16/emblems ../../BoxAurora-Light/16x16/emblems
 16x16/emotes ../../BoxAurora-Light/16x16/emotes
 16x16/mimetypes ../../BoxAurora-Light/16x16/mimetypes
@@ -19,7 +17,6 @@
 16x16@2x 16x16
 18x18 ../BoxAurora-Light/18x18
 18x18@2x ../BoxAurora-Light/18x18
-22x22/apps ../../BoxAurora-Light/22x22/apps
 22x22/devices ../../BoxAurora-Light/22x22/devices
 22x22/emblems ../../BoxAurora-Light/22x22/emblems
 22x22/emotes ../../BoxAurora-Light/22x22/emotes
@@ -33,7 +30,6 @@
 22x22/symbolic/places ../../../BoxAurora-Light/22x22/symbolic/places
 22x22/symbolic/status ../../../BoxAurora-Light/22x22/symbolic/status
 22x22@2x 22x22
-24x24/apps ../../BoxAurora-Light/24x24/apps
 24x24/devices ../../BoxAurora-Light/24x24/devices
 24x24/emblems ../../BoxAurora-Light/24x24/emblems
 24x24/emotes ../../BoxAurora-Light/24x24/emotes
@@ -48,7 +44,6 @@
 24x24/symbolic/status ../../../BoxAurora-Light/24x24/symbolic/status
 24x24@2x 24x24
 32x32/actions ../../BoxAurora-Light/32x32/actions
-32x32/apps ../../BoxAurora-Light/32x32/apps
 32x32/devices ../../BoxAurora-Light/32x32/devices
 32x32/emblems ../../BoxAurora-Light/32x32/emblems
 32x32/emotes ../../BoxAurora-Light/32x32/emotes
@@ -64,7 +59,6 @@
 32x32/symbolic/status ../../../BoxAurora-Light/32x32/symbolic/status
 32x32@2x 32x32
 48x48/actions ../../BoxAurora-Light/48x48/actions
-48x48/apps ../../BoxAurora-Light/48x48/apps
 48x48/devices ../../BoxAurora-Light/48x48/devices
 48x48/emblems ../../BoxAurora-Light/48x48/emblems
 48x48/emotes ../../BoxAurora-Light/48x48/emotes
@@ -72,13 +66,11 @@
 48x48/places ../../BoxAurora-Light/48x48/places
 48x48/status ../../BoxAurora-Light/48x48/status
 48x48@2x 48x48
-64x64/apps ../../BoxAurora-Light/64x64/apps
 64x64/devices ../../BoxAurora-Light/64x64/devices
 64x64/mimetypes ../../BoxAurora-Light/64x64/mimetypes
 64x64/places ../../BoxAurora-Light/64x64/places
 64x64@2x 64x64
 8x8/emblems ../../BoxAurora-Light/8x8/emblems
-96x96/apps ../../BoxAurora-Light/96x96/apps
 96x96/devices ../../BoxAurora-Light/96x96/devices
 96x96/mimetypes ../../BoxAurora-Light/96x96/mimetypes
 96x96/places ../../BoxAurora-Light/96x96/places

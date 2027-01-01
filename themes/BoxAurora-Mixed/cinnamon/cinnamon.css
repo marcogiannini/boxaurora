@@ -2456,7 +2456,7 @@ On-Screen Keyboard (<= Cinnamon 6.4)
     border: none;
     border-image: url("dark-assets/panel/ba-tile-hover.svg") 14 10 14 10; }
   .panel-top .grouped-window-list-item-box.top:focus, .panel-top .grouped-window-list-item-box.top:focus:hover, .panel-top .grouped-window-list-item-box.bottom:focus, .panel-top .grouped-window-list-item-box.bottom:focus:hover, .panel-top .window-list-item-box.top:focus, .panel-top .window-list-item-box.top:focus:hover, .panel-top .window-list-item-box.bottom:focus, .panel-top .window-list-item-box.bottom:focus:hover, .panel-bottom .grouped-window-list-item-box.top:focus, .panel-bottom .grouped-window-list-item-box.top:focus:hover, .panel-bottom .grouped-window-list-item-box.bottom:focus, .panel-bottom .grouped-window-list-item-box.bottom:focus:hover, .panel-bottom .window-list-item-box.top:focus, .panel-bottom .window-list-item-box.top:focus:hover, .panel-bottom .window-list-item-box.bottom:focus, .panel-bottom .window-list-item-box.bottom:focus:hover {
-    color: #f0eef5;
+    color: #1c1823;
     background-image: none;
     background-color: transparent;
     border: none;
@@ -2547,10 +2547,49 @@ On-Screen Keyboard (<= Cinnamon 6.4)
   border-radius: 7px; }
 
 #notification {
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-top: 1px;
-  border-radius: 11px;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.5); }
+  border: 1px solid rgba(164, 139, 245, 0.38);
+  border-radius: 14px;
+  background-color: #2b2146;
+  background-gradient-direction: none;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
+  padding: 14px;
+  spacing-rows: 6px;
+  spacing-columns: 12px;
+  width: 27em; }
+  .popup-menu #notification {
+    border-image: none;
+    box-shadow: none; }
+
+#notification-body {
+  color: #c3bad8; }
+
+.notification-with-image {
+  min-height: 156px; }
+
+#notification-actions {
+  spacing: 8px;
+  padding-top: 6px; }
+
+.notification-button, .notification-icon-button,
+.popup-menu #notification .notification-button, .popup-menu #notification .notification-icon-button {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #7349e7; }
+  .notification-button:hover, .notification-button:focus, .notification-button:hover:focus, .notification-icon-button:hover, .notification-icon-button:focus, .notification-icon-button:hover:focus,
+  .popup-menu #notification .notification-button:hover,
+  .popup-menu #notification .notification-button:focus,
+  .popup-menu #notification .notification-button:hover:focus, .popup-menu #notification .notification-icon-button:hover, .popup-menu #notification .notification-icon-button:focus, .popup-menu #notification .notification-icon-button:hover:focus {
+    border: none;
+    color: #ffffff;
+    background-color: #8b69eb; }
+  .notification-button:active, .notification-icon-button:active,
+  .popup-menu #notification .notification-button:active, .popup-menu #notification .notification-icon-button:active {
+    border: none;
+    color: #ffffff;
+    background-color: #5725e2; }
 
 #Tooltip {
   border-radius: 7px;

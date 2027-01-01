@@ -48,7 +48,9 @@ for nome, (base, colore) in SET.items():
                 scelte["system-file-manager.svg"] = SRC / f"Papirus/{taglia}/places/folder-{colore}.svg"   # Nemo
                 for n, f in sorted(scelte.items()):
                     if not f.exists(): continue
-                    dati = f.read_bytes(); h = hashlib.sha1(dati).digest()
+                    dati = f.read_bytes()
+                    if nome.endswith("Light") and n != "system-file-manager.svg": dati = re.sub(rb"#e4e4e4", b"#aea4cb", dati, flags=re.I)   # near-white bodies vanish on light menus
+                    h = hashlib.sha1(dati).digest()
                     if h in visti: (qui / n).symlink_to(visti[h])
                     else: (qui / n).write_bytes(dati); visti[h] = n
                 lista.append(d); continue

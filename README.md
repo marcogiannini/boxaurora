@@ -46,6 +46,8 @@ No administrator rights or extra packages are needed.
 Alternatively, `./install.sh all` installs everything, then you choose from **System Settings > Themes**.
 The `-Docked` variants only appear in the desktop entry: for applications and icons, use the version with the same name without `-Docked`.
 
+- `./install.sh update`: download and install the latest version (see [CHANGELOG](CHANGELOG.md))
+- `./install.sh sharp-notifications`: optional Cinnamon extension that shows notification images at their real size instead of stretching them (add `off` to remove it)
 - `./install.sh restore`: go back to the theme you had before
 - `./install.sh uninstall`: restore and remove BoxAurora
 

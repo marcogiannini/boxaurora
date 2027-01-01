@@ -86,7 +86,7 @@ $ba_shadow: if($variant == 'light', rgba(20,26,48,.28), rgba(0,0,0,.5));
         background-repeat: no-repeat;
       }
       &:hover { background-image: none; @include ba_tile_image(hover); }
-      &:focus, &:focus:hover { color: $panel_fg; background-image: none; @include ba_tile_image(window); }
+      &:focus, &:focus:hover { color: #1c1823; background-image: none; @include ba_tile_image(window); }
     }
   }
 }
@@ -160,10 +160,30 @@ $ba_shadow: if($variant == 'light', rgba(20,26,48,.28), rgba(0,0,0,.5));
 // Calendar, notifications, tooltips, Alt+Tab
 .calendar-day-base, .calendar-today { border-radius: 7px; }
 #notification {
-  border: 1px solid $ba_line;
-  border-top: 1px;
-  border-radius: 11px;
-  box-shadow: 0 3px 14px $ba_shadow;
+  border: 1px solid if($variant == 'light', rgba(115,73,231,.28), rgba(164,139,245,.38));
+  border-radius: 14px;
+  background-color: if($variant == 'light', #f3effd, #2b2146);
+  background-gradient-direction: none;
+  box-shadow: 0 5px 18px $ba_shadow;
+  padding: 14px;
+  spacing-rows: 6px;
+  spacing-columns: 12px;
+  width: 27em;
+  .popup-menu & { border-image: none; box-shadow: none; }
+}
+#notification-body { color: if($variant == 'light', #5b5470, #c3bad8); }
+.notification-with-image { min-height: 156px; }   // room for the 125 px image, or Cinnamon squashes it
+#notification-actions { spacing: 8px; padding-top: 6px; }
+.notification-button, .notification-icon-button,
+.popup-menu #notification .notification-button, .popup-menu #notification .notification-icon-button {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-weight: bold;
+  color: $selected_fg_color;
+  background-color: $accent_color;
+  &:hover, &:focus, &:hover:focus { border: none; color: $selected_fg_color; background-color: lighten($accent_color, 7%); }
+  &:active { border: none; color: $selected_fg_color; background-color: darken($accent_color, 8%); }
 }
 #Tooltip {
   border-radius: 7px;
