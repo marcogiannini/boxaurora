@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1
+
+- New command `./install.sh full`: a version plus Qt, Flatpak and notification options in one go
+- `./install.sh restore` now also turns off every option
+- The Qt option no longer affects KDE or GNOME sessions of the same user
+- The Flatpak option leaves `gtk.css` alone when it belongs to another theme
+- The Bibata cursor is downloaded where it is missing, that is outside Linux Mint
+- README: what each option changes and how to undo it
+
 ## 1.2
 
 - New colours: blue, green and orange for every version, folders included. Example: `./install.sh dark-docked blue`

@@ -11,7 +11,9 @@ HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
 DATA = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
 STATE = CONFIG / "boxaurora"
-PROFILE, ENVLINE = HOME / ".profile", "export QT_QPA_PLATFORMTHEME=qt5ct  # added by BoxAurora"
+PROFILE = HOME / ".profile"
+# KDE and GNOME sessions of the same user keep their own Qt settings
+ENVLINE = 'case "${XDG_CURRENT_DESKTOP:-}" in *KDE*|*GNOME*) ;; *) export QT_QPA_PLATFORMTHEME=qt5ct ;; esac  # added by BoxAurora'
 OVERRIDES, GRANTS = DATA / "flatpak/overrides/global", ["~/.themes:ro", "xdg-config/gtk-4.0:ro"]
 GTK4, IMPORT = CONFIG / "gtk-4.0", '@import url("boxaurora.css"); /* added by BoxAurora */'
 
@@ -49,8 +51,13 @@ def qt_on(theme):
         conf.write_text(f"[Appearance]\ncolor_scheme_path={scheme}\ncustom_palette=true\nicon_theme={theme}\nstandard_dialogs=gtk3\nstyle=Fusion\n"
                         + (f"\n[Fonts]\ngeneral={font}\n" if font else ""))
     (STATE / "qt").touch()
-    lines = PROFILE.read_text() if PROFILE.exists() else ""
-    if ENVLINE not in lines: PROFILE.write_text(lines + ("" if not lines or lines.endswith("\n") else "\n") + ENVLINE + "\n")
+    lines = profile_without()
+    PROFILE.write_text(lines + ("" if not lines or lines.endswith("\n") else "\n") + ENVLINE + "\n")
+
+
+def profile_without():
+    s = PROFILE.read_text() if PROFILE.exists() else ""
+    return "".join(l for l in s.splitlines(True) if "QT_QPA_PLATFORMTHEME" not in l or "# added by BoxAurora" not in l)
 
 
 def qt_off():
@@ -60,7 +67,7 @@ def qt_off():
         (CONFIG / n / "colors/BoxAurora.conf").unlink(missing_ok=True)
         if old.exists(): shutil.move(old, conf)
         else: conf.unlink(missing_ok=True)
-    if PROFILE.exists(): PROFILE.write_text(PROFILE.read_text().replace(ENVLINE + "\n", ""))
+    if PROFILE.exists(): PROFILE.write_text(profile_without())
     (STATE / "qt").unlink()
 
 
@@ -89,8 +96,11 @@ def flatpak_on(theme):
     GTK4.mkdir(parents=True, exist_ok=True); STATE.mkdir(parents=True, exist_ok=True)
     (GTK4 / "boxaurora.css").write_text(f"/* {theme}: colours for libadwaita applications. Written by BoxAurora */\n@define-color accent_fg_color #ffffff;\n"
                                         + "".join(f"@define-color {k}_color {p[v]};\n" for k, v in css.items()))
-    main = GTK4 / "gtk.css"; s = main.read_text() if main.exists() else ""
-    if IMPORT not in s: main.write_text(IMPORT + "\n" + s)
+    main = GTK4 / "gtk.css"
+    if main.is_symlink(): print(f"{main} belongs to another theme and was left alone: libadwaita Flatpak applications will not change.")
+    else:
+        s = main.read_text() if main.exists() else ""
+        if IMPORT not in s: main.write_text(IMPORT + "\n" + s)
     if not (STATE / "flatpak").exists(): (STATE / "flatpak").write_text("\n".join(grants(GRANTS, [])))
 
 
@@ -99,7 +109,7 @@ def flatpak_off():
     if not mark.exists(): return
     grants([], mark.read_text().split("\n")); mark.unlink()
     (GTK4 / "boxaurora.css").unlink(missing_ok=True); main = GTK4 / "gtk.css"
-    if main.exists():
+    if main.exists() and not main.is_symlink():
         s = main.read_text().replace(IMPORT + "\n", "")
         main.write_text(s) if s.strip() else main.unlink()
 

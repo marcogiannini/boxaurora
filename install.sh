@@ -16,15 +16,20 @@ Install everything and switch to a version:
   ("-docked" = panel attached to the screen edge instead of floating)
   Add a colour to change the purple: blue, green or orange. Example: ./install.sh dark-docked blue
 
+Everything in one go:
+  full [version] [colour]    a version plus the three options below. Example: ./install.sh full dark-docked blue
+                             Asks for your password only if qt5ct and qt6ct have to be installed
+
 Other commands:
   all          install every version without changing your current theme (a colour can be added here too)
   qt           optional: give Qt applications such as VLC the same colours and icons ("qt off" to undo)
   flatpak      optional: let Flatpak applications use the theme ("flatpak off" to undo)
   sharp-notifications        optional Cinnamon extension: notification images at their real size, not stretched
   sharp-notifications off    turn it off and remove it
+  cursor off   do not use the Bibata cursor, added only where it is missing ("cursor" to bring it back)
   update       download the latest version and install it, keeping the version in use
-  restore      go back to the settings you had before
-  uninstall    restore and remove BoxAurora
+  restore      turn off the options and go back to the theme you had before
+  uninstall    the same, and remove every BoxAurora file
 T
 }
 
@@ -109,7 +114,24 @@ version() {   # Light|Dark|Mixed, colour scheme
   install_all
   if [ -n "$C" ]; then color "BoxAurora-$1" "$C"; fi
   activate "BoxAurora-$1${C:+-$C}" "$2" "$DOCKED"
+  python3 "$HERE/tools/cursor.py" auto
 }
+
+full() {   # version, colour
+  local v="${1:-dark}"
+  case "$v" in light|dark|mixed|light-docked|dark-docked|mixed-docked) ;; *) echo "Unknown version: $v"; exit 1;; esac
+  if ! command -v qt5ct >/dev/null || ! command -v qt6ct >/dev/null; then
+    echo "Installing qt5ct and qt6ct, needed by Qt applications."
+    sudo apt-get install -y qt5ct qt6ct || echo "Not installed: going on without them."
+  fi
+  "$HERE/install.sh" "$v" "${2:-}"
+  "$HERE/install.sh" qt || echo "Qt applications skipped."
+  "$HERE/install.sh" flatpak || echo "Flatpak applications skipped."
+  "$HERE/install.sh" sharp-notifications || echo "Notification images skipped."
+  echo; echo "All done. Log out and back in. To undo everything: ./install.sh restore"
+}
+
+options_off() { apps qt off; apps flatpak off; if [ -d "$EXTDIR/$EXT" ]; then extension off; fi; python3 "$HERE/tools/cursor.py" restore; }
 
 V="${1:-}"; DOCKED=""; C=""
 case "$V" in light*|dark*|mixed*|all)
@@ -120,16 +142,18 @@ case "$V" in
   light) version Light prefer-light;;
   dark) version Dark prefer-dark;;
   mixed) version Mixed prefer-light;;
+  full) full "${2:-}" "${3:-}";;
   all) install_all; if [ -n "$C" ]; then for d in Light Dark Mixed; do color "BoxAurora-$d" "$C"; done; fi; echo "Choose a version in System Settings > Themes.";;
   sharp-notifications) if [ "${2:-}" = off ]; then extension off; else extension on; fi;;
   qt|flatpak) if [ "${2:-}" = off ]; then apps "$V" off; else t="$(current)"; apps "$V" on "$t"; fi;;
+  cursor) python3 "$HERE/tools/cursor.py" "$([ "${2:-}" = off ] && echo off || echo on)";;
   update) update;;
   --after-update) install_all; for d in $(coloured); do color "${d%-*}" "${d##*-}"; done
     reload; if t="$(current 2>/dev/null)"; then apps refresh "$t"; fi 
     if [ -d "$EXTDIR/$EXT" ]; then extension on; fi
     echo "BoxAurora $(cat "$HERE/VERSION") installed. Log out and back in to refresh title bars and open applications.";;
-  restore) apps qt off; apps flatpak off; restore;;
-  uninstall) apps qt off; apps flatpak off; restore; if [ -d "$EXTDIR/$EXT" ]; then extension off; fi
+  restore) options_off; restore;;
+  uninstall) options_off; restore
     for d in $(coloured); do rm -rf "${THEMES:?}/$d" "${THEMES:?}/$d-Docked"; if [ -f "$ICONS/$d/.boxaurora" ]; then rm -rf "${ICONS:?}/$d"; fi; done
     for d in "$HERE"/themes/*/; do rm -rf "${THEMES:?}/$(basename "$d")"; done
     for d in "$HERE"/icons/*/; do n="$(basename "$d")"; if [ -f "$ICONS/$n/.boxaurora" ]; then rm -rf "${ICONS:?}/$n"; fi; done
