@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2
+
+- New colours: blue, green and orange for every version, folders included. Example: `./install.sh dark-docked blue`
+- New optional command `./install.sh qt`: Qt applications such as VLC use the same colours and icons
+- New optional command `./install.sh flatpak`: Flatpak applications can use the theme
+
 ## 1.1
 
 - The active window is now clearly visible in the panel, even for applications with large icons

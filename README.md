@@ -32,7 +32,15 @@ Light windows, dark panel and menu.
 ![BoxAurora Mixed](screenshots/mixed.jpg)
 ![BoxAurora Mixed Docked](screenshots/mixed-docked.png)
 
-*The Docked screenshots were taken on Cinnamon 6.0, the others on Linux Mint 27 with Cinnamon 6.8.*
+*The Docked and colour screenshots were taken on Cinnamon 6.0, the others on Linux Mint 27 with Cinnamon 6.8.*
+
+## Colours
+
+Purple is the default. Every version also comes in **blue, green and orange**, folders included: add the colour to the command.
+
+    ./install.sh dark-docked blue
+
+![BoxAurora in blue, green and orange](screenshots/colours.jpg)
 
 ## Installation
 
@@ -52,6 +60,15 @@ The `-Docked` variants only appear in the desktop entry: for applications and ic
 - `./install.sh uninstall`: restore and remove BoxAurora
 
 After updating BoxAurora, log out and back in so that window title bars pick up the new colours.
+
+## Qt and Flatpak applications
+
+Both are optional and written only to your home folder.
+
+- **Qt** (VLC, qBittorrent and others): `sudo apt install qt5ct qt6ct`, then `./install.sh qt`, then log out and back in. Applications with their own theme, such as KeePassXC, are not affected
+- **Flatpak**: `./install.sh flatpak`, then reopen the applications. It gives them read-only access to the theme. GTK 3 and libadwaita applications follow it, Qt ones do not
+
+They follow you when you switch version with `install.sh`. Add `off` to either command to undo it.
 
 ## Icons
 
