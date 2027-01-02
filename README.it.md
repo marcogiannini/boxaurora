@@ -1,6 +1,6 @@
 # BoxAurora
 
-[Read in English](README.md)
+[Read in English](README.md) · [BoxAurora su GNOME-Look](https://www.gnome-look.org/p/2386149/)
 
 Un tema completo in viola, blu, verde e arancio per **Linux Mint 27 / Cinnamon 6.8**: desktop, finestre, applicazioni GTK 2/3/4 e libadwaita, icone.
 

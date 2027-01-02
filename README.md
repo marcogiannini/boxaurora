@@ -1,6 +1,6 @@
 # BoxAurora
 
-[Leggi in italiano](README.it.md)
+[Leggi in italiano](README.it.md) · [BoxAurora on GNOME-Look](https://www.gnome-look.org/p/2386149/)
 
 A complete theme in purple, blue, green and orange for **Linux Mint 27 / Cinnamon 6.8**: desktop, windows, GTK 2/3/4 and libadwaita applications, and icons.
 
