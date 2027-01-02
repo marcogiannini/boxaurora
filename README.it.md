@@ -10,29 +10,27 @@ BoxAurora trae ispirazione dai mockup **Tokamak** di Niccolò Venerandi, pubblic
 
 ## Versioni
 
-Tutte le versioni hanno lo stesso accento e le stesse cartelle viola. Ognuna esiste con il pannello staccato dai bordi o, nella variante **-Docked**, attaccato al bordo dello schermo.
+Ogni versione esiste con il pannello staccato dai bordi o, nella variante **-Docked**, attaccato al bordo dello schermo.
 
 ### BoxAurora-Light
 
 Finestre, pannello e menu chiari.
 
-![BoxAurora Light Docked](screenshots/light-docked.png)
+![BoxAurora Light Docked](screenshots/light-docked.jpg)
 
 ### BoxAurora-Dark
 
 Finestre, pannello e menu scuri.
 
 ![BoxAurora Dark](screenshots/dark.jpg)
-![BoxAurora Dark Docked](screenshots/dark-docked.png)
+![BoxAurora Dark Docked](screenshots/dark-docked.jpg)
 
 ### BoxAurora-Mixed
 
 Finestre chiare, pannello e menu scuri.
 
 ![BoxAurora Mixed](screenshots/mixed.jpg)
-![BoxAurora Mixed Docked](screenshots/mixed-docked.png)
-
-*Le schermate dei colori e delle versioni Docked sono state realizzate su Cinnamon 6.0, le altre su Linux Mint 27 con Cinnamon 6.8.*
+![BoxAurora Mixed Docked](screenshots/mixed-docked.jpg)
 
 ## Colori
 
@@ -40,7 +38,9 @@ Il viola è il colore predefinito. Ogni versione è disponibile anche in **blu, 
 
     ./install.sh dark-docked blue
 
-![BoxAurora in blu, verde e arancio](screenshots/colours.jpg)
+![BoxAurora-Dark in blu](screenshots/blue.jpg)
+![BoxAurora-Mixed in verde](screenshots/green.jpg)
+![BoxAurora-Light in arancio](screenshots/orange.jpg)
 
 ## Installazione
 
